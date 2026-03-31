@@ -467,7 +467,7 @@ export default function Home() {
               <div className="space-y-8">
                 {[
                   { title: "Stroga Selekcija", desc: "Svaki asistent prolazi stručni intervju i provjeru identiteta." },
-                  { title: "Bez rizika uvrede", desc: "Komunikacija usluge kao 'Tehnička podrška uživo' i 'Premium asistencija' čuva dostojanstvo korisnika." },
+                  { title: "Bez stresa i neugodnosti", desc: "Komunikacija usluge je postavljena kao 'Tehnička podrška uživo' i 'Premium asistencija', čime korisnicima pružamo ugodno i sigurno iskustvo." },
                   { title: "Pravna čistoća", desc: "Helpi isporučuje gotovu uslugu; Telekom nema nikakvog pravnog dodira s organizacijom rada studenata." },
                   { title: "0 € Check-out", desc: "Integracija vaučera u aplikaciji — potpuno besplatno iskustvo za korisnika, Telekom plaća zakupljeni kontingent." }
                 ].map((item, i) => (
