@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Helpi x Telekom</title>
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --background: #ffffff;
+        --foreground: #17233b;
+        --muted: #f4f7fb;
+        --muted-foreground: #5c6780;
+        --border: #e3e8f2;
+        --primary: #111b34;
+        --primary-soft: #1d2b4e;
+        --secondary: #fbb52b;
+        --secondary-soft: rgba(251, 181, 43, 0.18);
+        --white-soft: rgba(255, 255, 255, 0.78);
+        --shadow-sm: 0 10px 30px rgba(17, 27, 52, 0.08);
+        --shadow-lg: 0 28px 80px rgba(17, 27, 52, 0.14);
+        --radius-sm: 18px;
+        --radius-md: 28px;
+        --radius-lg: 40px;
+        --container: 1200px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        color: var(--foreground);
+        background: var(--background);
+        line-height: 1.6;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .container {
+        width: min(var(--container), calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+
+      .section {
+        padding: 110px 0;
+      }
+
+      .section.alt {
+        background: #f7f9fc;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(17, 27, 52, 0.72);
+        margin-bottom: 18px;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 34px;
+        height: 2px;
+        background: rgba(17, 27, 52, 0.2);
+      }
+
+      .eyebrow.light {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .eyebrow.light::before {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      p {
+        margin: 0;
+      }
+
+      h1,
+      h2 {
+        font-family: "Playfair Display", serif;
+        letter-spacing: -0.03em;
+      }
+
+      .section-heading {
+        max-width: 760px;
+        margin-bottom: 56px;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        line-height: 1.08;
+      }
+
+      .btn,
+      .nav-link,
+      .menu-toggle {
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 56px;
+        padding: 0 28px;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: var(--secondary);
+        color: var(--primary);
+      }
+
+      .btn-primary.dark {
+        background: var(--primary);
+        color: #ffffff;
+        box-shadow: 0 18px 35px rgba(17, 27, 52, 0.18);
+      }
+
+      .btn-outline {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        backdrop-filter: blur(8px);
+      }
+
+      .site-header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 1000;
+        padding: 26px 0;
+        transition: background-color 220ms ease, box-shadow 220ms ease, padding 220ms ease, backdrop-filter 220ms ease;
+      }
+
+      .site-header.scrolled {
+        padding: 14px 0;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 10px 30px rgba(17, 27, 52, 0.08);
+      }
+
+      .site-header .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 1.2rem;
+        color: #ffffff;
+      }
+
+      .site-header.scrolled .brand,
+      .site-header.menu-open .brand {
+        color: var(--primary);
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: var(--secondary);
+        color: var(--primary);
+        font-weight: 800;
+      }
+
+      .brand-x {
+        opacity: 0.45;
+        margin: 0 4px;
+      }
+
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .nav-link {
+        color: rgba(255, 255, 255, 0.92);
+        font-weight: 600;
+        font-size: 0.95rem;
+        padding: 4px 0;
+        transition: color 180ms ease;
+      }
+
+      .nav-link:hover {
+        color: var(--secondary);
+      }
+
+      .site-header.scrolled .nav-link {
+        color: rgba(23, 35, 59, 0.82);
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        color: #ffffff;
+        position: relative;
+        z-index: 1002;
+      }
+
+      .site-header.scrolled .menu-toggle,
+      .site-header.menu-open .menu-toggle {
+        color: var(--primary);
+      }
+
+      .menu-toggle-bar,
+      .menu-toggle-bar::before,
+      .menu-toggle-bar::after {
+        content: "";
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: currentColor;
+        border-radius: 2px;
+        position: absolute;
+        left: 12px;
+        transition: transform 180ms ease, opacity 180ms ease, top 180ms ease;
+      }
+
+      .menu-toggle-bar {
+        top: 22px;
+      }
+
+      .menu-toggle-bar::before {
+        top: -7px;
+        left: 0;
+      }
+
+      .menu-toggle-bar::after {
+        top: 7px;
+        left: 0;
+      }
+
+      .site-header.menu-open .menu-toggle-bar {
+        background: transparent;
+      }
+
+      .site-header.menu-open .menu-toggle-bar::before {
+        top: 0;
+        transform: rotate(45deg);
+      }
+
+      .site-header.menu-open .menu-toggle-bar::after {
+        top: 0;
+        transform: rotate(-45deg);
+      }
+
+      .mobile-nav {
+        position: fixed;
+        inset: 0;
+        z-index: 1001;
+        background: rgba(255, 255, 255, 0.98);
+        padding: 100px 24px 36px;
+        display: none;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .mobile-nav.open {
+        display: flex;
+      }
+
+      .mobile-nav .nav-link {
+        color: var(--primary);
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        font-weight: 500;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        padding: 0 0 18px;
+      }
+
+      .mobile-nav .btn {
+        margin-top: 8px;
+        width: 100%;
+      }
+
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        padding: 140px 0 80px;
+        background: var(--primary);
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: auto auto -20% -10%;
+        width: 60vw;
+        height: 60vw;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(251, 181, 43, 0.16), transparent 65%);
+        pointer-events: none;
+      }
+
+      .hero-media {
+        position: absolute;
+        inset: 0 0 0 48%;
+      }
+
+      .hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.82;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(17, 27, 52, 0.92) 0%, rgba(17, 27, 52, 0.8) 44%, rgba(17, 27, 52, 0.1) 100%),
+          linear-gradient(0deg, rgba(17, 27, 52, 0.92) 0%, rgba(17, 27, 52, 0.15) 50%, rgba(17, 27, 52, 0) 100%);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 650px;
+        color: #ffffff;
+        animation: fadeUp 0.8s ease both;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        font-size: 0.92rem;
+        font-weight: 600;
+        margin-bottom: 28px;
+      }
+
+      .hero-badge-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--secondary);
+        box-shadow: 0 0 0 8px rgba(251, 181, 43, 0.14);
+      }
+
+      .hero h1 {
+        font-size: clamp(3.2rem, 8vw, 6.2rem);
+        line-height: 0.98;
+        margin-bottom: 22px;
+      }
+
+      .hero h1 em {
+        color: var(--secondary);
+        font-style: italic;
+      }
+
+      .hero-lead {
+        font-size: clamp(1.32rem, 2vw, 1.9rem);
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 300;
+        margin-bottom: 20px;
+      }
+
+      .hero-copy {
+        max-width: 540px;
+        color: rgba(255, 255, 255, 0.74);
+        font-size: 1.08rem;
+        margin-bottom: 34px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .about-grid,
+      .security-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: 64px;
+        align-items: center;
+      }
+
+      .stats-grid,
+      .features-grid,
+      .value-grid,
+      .pilot-grid,
+      .contact-grid {
+        display: grid;
+        gap: 24px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-top: 30px;
+        border-top: 1px solid var(--border);
+      }
+
+      .stat-value {
+        font-family: "Playfair Display", serif;
+        font-size: 3rem;
+        color: var(--primary);
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+
+      .stat-label {
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-weight: 700;
+        color: var(--muted-foreground);
+      }
+
+      .photo-frame {
+        position: relative;
+      }
+
+      .photo-frame::before {
+        content: "";
+        position: absolute;
+        inset: -18px;
+        border-radius: 36px;
+        background: rgba(251, 181, 43, 0.12);
+        transform: rotate(-3deg);
+      }
+
+      .photo-frame img {
+        position: relative;
+        border-radius: 34px;
+        box-shadow: var(--shadow-lg);
+        width: 100%;
+        min-height: 520px;
+        object-fit: cover;
+      }
+
+      .floating-card {
+        position: absolute;
+        left: -26px;
+        bottom: -28px;
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow: var(--shadow-lg);
+        padding: 22px;
+        width: min(250px, calc(100% - 20px));
+      }
+
+      .floating-top-card {
+        position: absolute;
+        top: 32px;
+        right: -28px;
+        background: #ffffff;
+        border-radius: 22px;
+        box-shadow: var(--shadow-sm);
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .status-row,
+      .top-card-icon,
+      .check-icon,
+      .contact-avatar,
+      .value-icon,
+      .feature-icon,
+      .step-number {
+        display: grid;
+        place-items: center;
+      }
+
+      .status-row {
+        grid-template-columns: 42px 1fr;
+        gap: 14px;
+        margin-bottom: 10px;
+      }
+
+      .check-icon,
+      .top-card-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+      }
+
+      .check-icon {
+        background: #eaf7ef;
+        color: #1f8e50;
+      }
+
+      .top-card-icon {
+        background: rgba(251, 181, 43, 0.16);
+        color: var(--secondary);
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .card,
+      .value-card,
+      .pilot-card,
+      .contact-card {
+        border-radius: 32px;
+        border: 1px solid rgba(227, 232, 242, 0.9);
+      }
+
+      .card {
+        background: #ffffff;
+        padding: 38px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .feature-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 22px;
+        background: #f5f7fb;
+        color: var(--secondary);
+        margin-bottom: 28px;
+      }
+
+      .card h3,
+      .value-card h3,
+      .pilot-card h3,
+      .contact-card h3 {
+        font-size: 1.55rem;
+        line-height: 1.18;
+        margin-bottom: 14px;
+      }
+
+      .muted {
+        color: var(--muted-foreground);
+      }
+
+      .value-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .value-card {
+        background: #f7f9fc;
+        display: flex;
+        gap: 22px;
+        padding: 34px;
+        transition: transform 180ms ease, background-color 220ms ease, color 220ms ease;
+      }
+
+      .value-card:hover {
+        transform: translateY(-2px);
+        background: var(--primary);
+        color: #ffffff;
+      }
+
+      .value-card:hover .muted {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .value-icon {
+        width: 52px;
+        height: 52px;
+        flex: 0 0 52px;
+        border-radius: 50%;
+        background: #ffffff;
+        color: var(--primary);
+      }
+
+      .pilot {
+        position: relative;
+        background: var(--primary);
+        color: #ffffff;
+        overflow: hidden;
+      }
+
+      .pilot::before {
+        content: "";
+        position: absolute;
+        top: -10%;
+        right: -6%;
+        width: 50vw;
+        height: 50vw;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(251, 181, 43, 0.08), transparent 60%);
+      }
+
+      .pilot-intro {
+        max-width: 760px;
+        margin: 0 auto 64px;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .pilot-intro .section-heading {
+        margin: 0 auto 22px;
+      }
+
+      .pilot-intro p {
+        font-size: 1.18rem;
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .pilot-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        position: relative;
+        z-index: 1;
+      }
+
+      .pilot-line {
+        position: absolute;
+        top: 48px;
+        left: 15%;
+        right: 15%;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .pilot-card {
+        position: relative;
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+        padding: 34px;
+      }
+
+      .step-number {
+        width: 64px;
+        height: 64px;
+        border-radius: 22px;
+        background: var(--secondary);
+        color: var(--primary);
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin-bottom: 26px;
+        box-shadow: 0 0 30px rgba(251, 181, 43, 0.32);
+      }
+
+      .pilot-card p,
+      .pilot-card .muted {
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .security-list {
+        display: grid;
+        gap: 28px;
+      }
+
+      .security-item {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 16px;
+      }
+
+      .security-item h4 {
+        font-size: 1.3rem;
+        margin-bottom: 6px;
+      }
+
+      .security-photo img {
+        border-radius: 34px;
+        width: 100%;
+        min-height: 620px;
+        object-fit: cover;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .contact-intro {
+        max-width: 820px;
+        margin: 0 auto 54px;
+        text-align: center;
+      }
+
+      .contact-intro h2 {
+        font-size: clamp(2.5rem, 4vw, 4rem);
+        margin-bottom: 18px;
+      }
+
+      .contact-intro p {
+        font-size: 1.15rem;
+      }
+
+      .contact-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+
+      .contact-card {
+        background: #ffffff;
+        text-align: center;
+        padding: 34px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .contact-avatar {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 24px;
+        border-radius: 50%;
+        background: rgba(17, 27, 52, 0.05);
+        color: var(--primary);
+      }
+
+      .contact-role {
+        color: #d18b00;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .phone-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 54px;
+        border-radius: 999px;
+        background: #f5f7fb;
+        font-weight: 800;
+        transition: color 180ms ease, background-color 180ms ease;
+      }
+
+      .phone-link:hover {
+        background: #eef2f7;
+        color: #d18b00;
+      }
+
+      .cta-wrap {
+        margin-top: 62px;
+        text-align: center;
+      }
+
+      .footer {
+        background: var(--primary);
+        color: rgba(255, 255, 255, 0.58);
+        padding: 34px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .footer .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .footer-mark {
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        background: rgba(251, 181, 43, 0.6);
+        display: grid;
+        place-items: center;
+        font-size: 0.8rem;
+      }
+
+      .icon {
+        width: 24px;
+        height: 24px;
+      }
+
+      .icon-sm {
+        width: 20px;
+        height: 20px;
+      }
+
+      .icon-lg {
+        width: 40px;
+        height: 40px;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 1120px) {
+        .hero-media {
+          inset: 0 0 0 54%;
+        }
+
+        .about-grid,
+        .security-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .features-grid,
+        .contact-grid,
+        .pilot-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .value-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .pilot-line,
+        .floating-top-card {
+          display: none;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .desktop-nav {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: inline-block;
+        }
+
+        .hero {
+          padding-top: 120px;
+        }
+
+        .hero-media {
+          inset: 0;
+        }
+
+        .hero-overlay {
+          background:
+            linear-gradient(180deg, rgba(17, 27, 52, 0.72) 0%, rgba(17, 27, 52, 0.76) 44%, rgba(17, 27, 52, 0.96) 100%),
+            linear-gradient(90deg, rgba(17, 27, 52, 0.94) 0%, rgba(17, 27, 52, 0.46) 100%);
+        }
+
+        .hero-content,
+        .section-heading,
+        .contact-intro {
+          max-width: none;
+        }
+
+        .section,
+        .pilot,
+        .hero {
+          padding-bottom: 84px;
+        }
+
+        .section {
+          padding-top: 84px;
+        }
+
+        .floating-card {
+          position: static;
+          margin-top: 18px;
+          width: 100%;
+        }
+
+        .photo-frame::before {
+          inset: -10px;
+        }
+
+        .photo-frame img,
+        .security-photo img {
+          min-height: 380px;
+        }
+
+        .footer .container {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          width: min(var(--container), calc(100% - 32px));
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+        }
+
+        .card,
+        .value-card,
+        .pilot-card,
+        .contact-card {
+          padding: 26px;
+          border-radius: 24px;
+        }
+
+        .mobile-nav .nav-link {
+          font-size: 1.65rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <div class="container">
+        <a class="brand" href="#top" data-scroll>
+          <span class="brand-mark">H</span>
+          <span>Helpi <span class="brand-x">x</span> Telekom</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Glavna navigacija">
+          <button class="nav-link" data-target="about">Što je Helpi</button>
+          <button class="nav-link" data-target="solution">Rješenje</button>
+          <button class="nav-link" data-target="value">Vrijednost</button>
+          <button class="nav-link" data-target="pilot">Pilot 100</button>
+          <button class="nav-link" data-target="security">Sigurnost</button>
+          <button class="nav-link" data-target="contact">Kontakt</button>
+          <button class="btn btn-primary dark" data-target="contact">Započni Pilot</button>
+        </nav>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Otvori izbornik" aria-expanded="false" aria-controls="mobileNav">
+          <span class="menu-toggle-bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobilna navigacija">
+      <button class="nav-link" data-target="about">Što je Helpi</button>
+      <button class="nav-link" data-target="solution">Rješenje</button>
+      <button class="nav-link" data-target="value">Vrijednost</button>
+      <button class="nav-link" data-target="pilot">Pilot 100</button>
+      <button class="nav-link" data-target="security">Sigurnost</button>
+      <button class="nav-link" data-target="contact">Kontakt</button>
+      <button class="btn btn-primary dark" data-target="contact">Zatražite prijedlog</button>
+    </nav>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-media">
+          <img src="public/images/hero.png" alt="Student pomaže senioru s tabletom" />
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              Ekskluzivan B2B Prijedlog
+            </div>
+            <h1>Digitalni Navigatori i <em>Premium Asistencija</em></h1>
+            <p class="hero-lead">Vi povezujete domove kabelima, mi ih povezujemo ljudima.</p>
+            <p class="hero-copy">
+              Idemo pretvoriti vašu tehnologiju u nečiji osmijeh. Predlažemo transformaciju iz "pružatelja mreže"
+              u "Life-partner" brend.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-target="pilot">Upoznajte Pilot 100</button>
+              <button class="btn btn-outline" data-target="about">Što je Helpi?</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container about-grid">
+          <div>
+            <div class="section-heading">
+              <div class="eyebrow">Koncept</div>
+              <h2>Operativni sustav za međugeneracijsku podršku.</h2>
+            </div>
+            <p class="muted" style="font-size: 1.12rem; margin-bottom: 20px;">
+              Putem vlastite digitalne platforme, na lokaciju u dom korisnika šaljemo provjerene i educirane studente,
+              Helpi asistente.
+            </p>
+            <p class="muted" style="font-size: 1.12rem; margin-bottom: 34px;">
+              Naš cilj nije samo pomoć, već pružanje sigurnosti, druženja i logističke podrške seniorima, uz potpunu
+              transparentnost za njihovu djecu koja najčešće i ugovaraju uslugu.
+            </p>
+
+            <div class="stats-grid">
+              <div>
+                <div class="stat-value">150+</div>
+                <div class="stat-label">Selektiranih studenata</div>
+              </div>
+              <div>
+                <div class="stat-value">ZG</div>
+                <div class="stat-label">Operativni teritorij</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-frame">
+            <img src="public/images/strategic-fit.png" alt="Student razgovara sa seniorom" />
+            <div class="floating-card">
+              <div class="status-row">
+                <div class="check-icon">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 7L10 17l-6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Status: Sigurno</strong>
+                </div>
+              </div>
+              <p class="muted" style="font-size: 0.95rem;">
+                Digitalna transparentnost za članove obitelji u stvarnom vremenu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="solution">
+        <div class="container">
+          <div class="contact-intro" style="margin-bottom: 64px;">
+            <div class="eyebrow" style="justify-content: center;">
+              Zašto Helpi?
+            </div>
+            <h2>Vaši ključni korisnici traže više od gigabajta, traže vrijeme i sigurnost.</h2>
+          </div>
+
+          <div class="features-grid">
+            <article class="card">
+              <div class="feature-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="currentColor" stroke-width="2"></rect>
+                  <path d="M10 5.5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M10 18.5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <h3>Digitalna podrška</h3>
+              <p class="muted">Pomoć pri korištenju vaših usluga, MaxTV-a, aplikacija i video poziva s obitelji.</p>
+            </article>
+
+            <article class="card">
+              <div class="feature-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11z" stroke="currentColor" stroke-width="2"></path>
+                  <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"></circle>
+                </svg>
+              </div>
+              <h3>Logistika i pratnja</h3>
+              <p class="muted">Odlazak u ljekarnu, trgovinu, pratnja liječniku ili opuštajuća šetnja.</p>
+            </article>
+
+            <article class="card">
+              <div class="feature-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 20.5s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10.5c0 5.5-7 10-7 10z" stroke="currentColor" stroke-width="2"></path>
+                </svg>
+              </div>
+              <h3>Pomoć u kućanstvu</h3>
+              <p class="muted">Sitni poslovi koji seniorima vraćaju neovisnost i dostojanstvo u vlastitom domu.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="value">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow">Strateški Fit</div>
+            <h2>Vrijednost za Telekom</h2>
+          </div>
+
+          <div class="value-grid">
+            <article class="value-card">
+              <div class="value-icon">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3l7 4v5c0 4.4-2.8 7.9-7 9-4.2-1.1-7-4.6-7-9V7l7-4z" stroke="currentColor" stroke-width="2"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Retention &amp; Loyalty</h3>
+                <p class="muted">Usluga koja rješava stvarne obiteljske probleme stvara neraskidivu emotivnu vezu s vašim brendom.</p>
+              </div>
+            </article>
+
+            <article class="value-card">
+              <div class="value-icon">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.9L12 3z" stroke="currentColor" stroke-width="2"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Premium Brand Image</h3>
+                <p class="muted">Transformacija iz pružatelja mreže u stvarni Life-partner brend koji razumije potrebe društva.</p>
+              </div>
+            </article>
+
+            <article class="value-card">
+              <div class="value-icon">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"></rect>
+                  <path d="M10 9l5 3-5 3V9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Hero Content</h3>
+                <p class="muted">Autentične video priče o spajanju seniora s tehnologijom, idealno za native kampanje i ESG izvještaje.</p>
+              </div>
+            </article>
+
+            <article class="value-card">
+              <div class="value-icon">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 16l5-5 4 4 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M20 10V4h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Novi Revenue Stream</h3>
+                <p class="muted">Velik potencijal za Family Care pakete kao fiksni add-on na redovnom mjesečnom računu.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section pilot" id="pilot">
+        <div class="container">
+          <div class="pilot-intro">
+            <div class="section-heading">
+              <div class="eyebrow light">Model Suradnje</div>
+              <h2 style="color: #ffffff;">Projekt "Pilot 100"</h2>
+            </div>
+            <p>
+              Tromjesečni pilot projekt koji u potpunosti operativno vodi Helpi. <strong style="color: var(--secondary);">Zero-Effort Model</strong>
+              za vas.
+            </p>
+          </div>
+
+          <div class="pilot-grid">
+            <div class="pilot-line" aria-hidden="true"></div>
+
+            <article class="pilot-card">
+              <div class="step-number">01</div>
+              <h3>Targeting</h3>
+              <p class="muted">Fokus na premium segment korisnika koji brine o roditeljima ili na vitalne seniore u mreži.</p>
+            </article>
+
+            <article class="pilot-card">
+              <div class="step-number">02</div>
+              <h3>Inbound Selection</h3>
+              <p class="muted">Telekom šalje SMS ili push obavijest o ekskluzivnom benefitu, a sva logistika dalje ide kroz Helpi platformu.</p>
+            </article>
+
+            <article class="pilot-card">
+              <div class="step-number">03</div>
+              <h3>Proof of Concept</h3>
+              <p class="muted">Isporuka usluge i dokumentiranje 5 do 6 vrhunskih priča koje dokazuju društveni utjecaj partnerstva.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="security">
+        <div class="container security-grid">
+          <div>
+            <div class="section-heading">
+              <div class="eyebrow">Managed Service</div>
+              <h2>Sigurnost i Logistika</h2>
+            </div>
+
+            <div class="security-list">
+              <article class="security-item">
+                <div class="check-icon" style="background: rgba(17, 27, 52, 0.08); color: var(--primary);">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 7L10 17l-6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Stroga Selekcija</h4>
+                  <p class="muted">Svaki asistent prolazi stručni intervju i provjeru identiteta.</p>
+                </div>
+              </article>
+
+              <article class="security-item">
+                <div class="check-icon" style="background: rgba(17, 27, 52, 0.08); color: var(--primary);">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 7L10 17l-6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Bez stresa i neugodnosti</h4>
+                  <p class="muted">Komunikacija usluge je postavljena kao tehnička podrška uživo i premium asistencija, za ugodno i sigurno iskustvo.</p>
+                </div>
+              </article>
+
+              <article class="security-item">
+                <div class="check-icon" style="background: rgba(17, 27, 52, 0.08); color: var(--primary);">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 7L10 17l-6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Pravna čistoća</h4>
+                  <p class="muted">Helpi isporučuje gotovu uslugu, a Telekom nema pravnog dodira s organizacijom rada studenata.</p>
+                </div>
+              </article>
+
+              <article class="security-item">
+                <div class="check-icon" style="background: rgba(17, 27, 52, 0.08); color: var(--primary);">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 7L10 17l-6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4>0 EUR Check-out</h4>
+                  <p class="muted">Integracija vaučera u aplikaciji daje potpuno besplatno iskustvo za korisnika, dok Telekom plaća zakupljeni kontingent.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="security-photo photo-frame" style="margin-top: 14px;">
+            <img src="public/images/logistics.png" alt="Pouzdan student asistent" />
+            <div class="floating-top-card">
+              <div class="top-card-icon">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 16v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  <rect x="6" y="10" width="12" height="10" rx="2" stroke="currentColor" stroke-width="2"></rect>
+                </svg>
+              </div>
+              <div>
+                <strong style="display: block; color: var(--primary);">100% Provjereno</strong>
+                <span class="muted" style="font-size: 0.9rem;">Managed by Helpi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="contact">
+        <div class="container">
+          <div class="contact-intro">
+            <h2>Spremni za prvi korak?</h2>
+            <p class="muted">Kontaktirajte nas za detaljnu prezentaciju i razradu Pilot projekta za Hrvatski Telekom.</p>
+          </div>
+
+          <div class="contact-grid">
+            <article class="contact-card">
+              <div class="contact-avatar">
+                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4z" stroke="currentColor" stroke-width="1.8"></path>
+                  <path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <h3>Stipe Splivalo</h3>
+              <div class="contact-role">Operativni direktor</div>
+              <a class="phone-link" href="tel:09145540303">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.2 19.2 0 0 1-5.9-5.9A19.8 19.8 0 0 1 2.2 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3.1a2 2 0 0 1-.6 1.8L7.1 10.5a16 16 0 0 0 6.4 6.4l1.9-1.9a2 2 0 0 1 1.8-.6l3.1.5A2 2 0 0 1 22 16.9z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                091 4554 0303
+              </a>
+            </article>
+
+            <article class="contact-card">
+              <div class="contact-avatar">
+                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4z" stroke="currentColor" stroke-width="1.8"></path>
+                  <path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <h3>Marko Strugar</h3>
+              <div class="contact-role">Voditelj projekta (Med. tehničar)</div>
+              <a class="phone-link" href="tel:0995434247">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.2 19.2 0 0 1-5.9-5.9A19.8 19.8 0 0 1 2.2 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3.1a2 2 0 0 1-.6 1.8L7.1 10.5a16 16 0 0 0 6.4 6.4l1.9-1.9a2 2 0 0 1 1.8-.6l3.1.5A2 2 0 0 1 22 16.9z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                099 543 4247
+              </a>
+            </article>
+
+            <article class="contact-card">
+              <div class="contact-avatar">
+                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4z" stroke="currentColor" stroke-width="1.8"></path>
+                  <path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <h3>Ana Penović</h3>
+              <div class="contact-role">Marketing &amp; PR</div>
+              <a class="phone-link" href="tel:098736555">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.2 19.2 0 0 1-5.9-5.9A19.8 19.8 0 0 1 2.2 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3.1a2 2 0 0 1-.6 1.8L7.1 10.5a16 16 0 0 0 6.4 6.4l1.9-1.9a2 2 0 0 1 1.8-.6l3.1.5A2 2 0 0 1 22 16.9z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                098 736 555
+              </a>
+            </article>
+          </div>
+
+          <div class="cta-wrap">
+            <a class="btn btn-primary dark" href="#contact">Zatražite cjeloviti B2B prijedlog (PDF)</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-brand">
+          <span class="footer-mark">H</span>
+          <span>Helpi <span class="brand-x">x</span> Telekom</span>
+        </div>
+        <p>&copy; <span id="year"></span> Helpi platforma. B2B interni prijedlog.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const header = document.getElementById("siteHeader");
+        const menuToggle = document.getElementById("menuToggle");
+        const mobileNav = document.getElementById("mobileNav");
+        const year = document.getElementById("year");
+        const targetButtons = document.querySelectorAll("[data-target]");
+
+        function setHeaderState() {
+          if (window.scrollY > 50) {
+            header.classList.add("scrolled");
+          } else {
+            header.classList.remove("scrolled");
+          }
+        }
+
+        function closeMenu() {
+          header.classList.remove("menu-open");
+          mobileNav.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          document.body.style.overflow = "";
+        }
+
+        function openMenu() {
+          header.classList.add("menu-open");
+          mobileNav.classList.add("open");
+          menuToggle.setAttribute("aria-expanded", "true");
+          document.body.style.overflow = "hidden";
+        }
+
+        function scrollToId(id) {
+          const target = id === "top" ? document.body : document.getElementById(id);
+          if (!target) {
+            return;
+          }
+
+          const offset = 84;
+          const top = id === "top"
+            ? 0
+            : target.getBoundingClientRect().top + window.pageYOffset - offset;
+
+          window.scrollTo({ top, behavior: "smooth" });
+          closeMenu();
+        }
+
+        menuToggle.addEventListener("click", function () {
+          if (mobileNav.classList.contains("open")) {
+            closeMenu();
+          } else {
+            openMenu();
+          }
+        });
+
+        targetButtons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            const id = button.getAttribute("data-target");
+            if (id) {
+              scrollToId(id);
+            }
+          });
+        });
+
+        window.addEventListener("scroll", setHeaderState, { passive: true });
+        setHeaderState();
+        year.textContent = String(new Date().getFullYear());
+      })();
+    </script>
+  </body>
+</html>
