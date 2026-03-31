@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "yXHYsvE1k3MQJWWwjEopm"
+uri = "file://artifacts/helpi-telekom/public/images/hero.png"
+type = "image"
+title = "Student helping elderly with tablet"
+
+[[generated]]
+id = "tAK0E950IthnGXqPfB1Se"
+uri = "file://artifacts/helpi-telekom/public/images/strategic-fit.png"
+type = "image"
+title = "Senior and student chatting"
+
+[[generated]]
+id = "QOFH96TvixXlVdn0N3M1z"
+uri = "file://artifacts/helpi-telekom/public/images/logistics.png"
+type = "image"
+title = "Confident student portrait"

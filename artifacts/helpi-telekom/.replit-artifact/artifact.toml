@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Helpi x Telekom"
+version = "1.0.0"
+id = "artifacts/helpi-telekom"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18334
+
+[services.development]
+run = "pnpm --filter @workspace/helpi-telekom run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/helpi-telekom", "run", "build" ]
+publicDir = "artifacts/helpi-telekom/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18334"
+BASE_PATH = "/"
